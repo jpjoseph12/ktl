@@ -438,14 +438,16 @@ export function daysSincePayday(paydayStr, today) {
    explicit "this is a general rate, check your real statement" warning
    in the UI — never silently applied as fact.
 
-   Last verified: November 2026. Checked each entry's representative APR
-   against current issuer/comparison-site pages; none had moved enough to
-   warrant a change this round. A few providers currently publish
-   conflicting or undated figures across sources (Halifax, Amex, Aqua,
-   John Lewis Partnership Card, Very/Littlewoods, PayPal Credit) and
-   Laybuy's UK availability is in question — left as-is pending a
-   higher-confidence source rather than guessing. See the PR for this
-   refresh for the full source list. */
+   Last verified: December 2026. Checked each entry's representative APR
+   against current issuer/comparison-site pages. One moved enough to update:
+   Very/Littlewoods rose from 39.9% to 44.9% (Very's own Very Pay, BNPL and
+   instalment-plan pages all consistently quote 44.9% APR representative,
+   including a live April 2026 offer page using the same figure). A few
+   providers still publish conflicting or undated figures across sources
+   (Halifax, Amex, Aqua, John Lewis Partnership Card, Virgin Money, HSBC,
+   PayPal Credit) and Laybuy's UK availability is in question — left as-is
+   pending a higher-confidence source rather than guessing. See the PR for
+   this refresh for the full source list. */
 export const STANDARD_APR = [
   { pattern: /barclaycard/i, label: 'Barclaycard', apr: 28.9 },
   { pattern: /halifax/i, label: 'Halifax', apr: 24.9 },
@@ -463,7 +465,7 @@ export const STANDARD_APR = [
   { pattern: /john lewis|waitrose/i, label: 'John Lewis Partnership Card', apr: 29.9 },
   { pattern: /marks (and|&) spencer|\bm ?& ?s\b/i, label: 'M&S', apr: 24.9 },
   { pattern: /argos/i, label: 'Argos Pay', apr: 34.9, note: 'formerly Argos Card, now provided by NewDay' },
-  { pattern: /\bvery\b|littlewoods/i, label: 'Very / Littlewoods', apr: 39.9 },
+  { pattern: /\bvery\b|littlewoods/i, label: 'Very / Littlewoods', apr: 44.9 },
   { pattern: /lloyds/i, label: 'Lloyds', apr: 24.9 },
   { pattern: /first direct/i, label: 'First Direct', apr: 24.9 },
   { pattern: /zopa/i, label: 'Zopa loan', apr: 22.9 },
