@@ -438,14 +438,16 @@ export function daysSincePayday(paydayStr, today) {
    explicit "this is a general rate, check your real statement" warning
    in the UI — never silently applied as fact.
 
-   Last verified: November 2026. Checked each entry's representative APR
+   Last verified: January 2027. Checked each entry's representative APR
    against current issuer/comparison-site pages; none had moved enough to
    warrant a change this round. A few providers currently publish
-   conflicting or undated figures across sources (Halifax, Amex, Aqua,
-   John Lewis Partnership Card, Very/Littlewoods, PayPal Credit) and
-   Laybuy's UK availability is in question — left as-is pending a
-   higher-confidence source rather than guessing. See the PR for this
-   refresh for the full source list. */
+   conflicting or undated figures across sources, usually because the
+   rate differs by card/product tier (Halifax, Amex, Aqua, Vanquis,
+   Very/Littlewoods) — left as-is pending a higher-confidence source
+   rather than guessing. Laybuy's entry now flags that its UK arm is in
+   administration (see note below) rather than being removed outright,
+   since that's a product decision for a human to make, not this
+   refresh. See the PR for this refresh for the full source list. */
 export const STANDARD_APR = [
   { pattern: /barclaycard/i, label: 'Barclaycard', apr: 28.9 },
   { pattern: /halifax/i, label: 'Halifax', apr: 24.9 },
@@ -477,7 +479,10 @@ export const STANDARD_APR = [
     note: 'standard short-term Klarna is interest-free — only their longer financing plans charge APR'
   },
   { pattern: /clearpay/i, label: 'Clearpay', apr: 0, note: 'Clearpay’s standard instalments are interest-free' },
-  { pattern: /laybuy/i, label: 'Laybuy', apr: 0, note: 'Laybuy’s standard instalments are interest-free' },
+  {
+    pattern: /laybuy/i, label: 'Laybuy', apr: 0,
+    note: 'Laybuy’s standard instalments are interest-free — but its UK arm has been in administration since June 2024, so it may no longer be available'
+  },
   { pattern: /paypal credit/i, label: 'PayPal Credit', apr: 23.9 },
   { pattern: /paypal pay in 3/i, label: 'PayPal Pay in 3', apr: 0, note: 'PayPal’s Pay in 3 is interest-free' }
 ];
